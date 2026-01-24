@@ -3,11 +3,15 @@ Angaria is an inter-process messaging framework. The name is inspired by the Per
 * _Tasks_ (either processes or threads) communicate by sending and receiving messages. Every Task has a unique _Task ID_ (TID).
 * Tasks enqueue messages to a named _queue_.
 * Tasks dequeue messages from named _queue sets_.
-* A queue set contains one or more queues and assigns each queue a priority. 
-* A queue set has a dequeue policy which defines how a queue is chosen based on priority.
+* A queue set groups queues together so they can be acted on as a group. There are two types: 
+  * Source Queue Set
+  * Publishing Queue Set
+* A _source queue set_ contains one or more queues and assigns each queue a priority. 
+* A source queue set has a dequeue policy which defines how a queue is chosen based on priority.
   * _strict policy_ - higher priority queues with messages are always favored over lower priority queues. Equal priority queues are handled round robin.
   * _fair policy_ - each queue gets a budget proportional to its priority. Higher priority queues with available messages are chosen until their budget is exceeded. Then lower priority queues get a turn.
   * _random weighted selection_ - queues are selected randomly with uniform distribution proportional to priority.
+* A _publishing queue set_ contains one or more queues that receive the same message that is written to the queue set. It is a mechanism for publishing messages to multiple listening tasks. 
 * Angaria messages are backed by a memory mapped file. All messages are persisted to this file. The file can be browsed using tools.
 * Angaria uses a _Message Registry_ to store meta data about messages. The registry is persisted to the file. The registry stores:
   * Message types
