@@ -25,3 +25,12 @@ Angaria is an inter-process messaging framework. The name is inspired by the Per
 A Registry is kept in shared memory and accessible by all processes that use Angaria. The registry stores meta data about tasks, messages and fields. 
 ## Message
 A message contains a MessageHeader and a sequence of Fields. Messages can be serialized into a binary stream to be sent over a Queue but also can be serialized in other formats like CSV, JSON, etc. 
+## MessageHeader 
+Every message contains a header with the following fields:
+* MsgType
+* PayloadType - BINARY, JSON, XML, CSV, TEXT
+* Size - number of bytes in payload
+* Enqueue Task ID 
+* Dequeue Task ID
+* User Flags (32 Bits)
+
