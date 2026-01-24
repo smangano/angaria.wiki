@@ -34,12 +34,23 @@ Angaria is an inter-process messaging framework. The name is inspired by the Per
   * Field meta data associates type info, min and max values (optional), enumerated values (optional), regex patterns (optional) and units of measure (optional).
  
 # Policies 
+Angarai uses policies to tune it's behavior to provide various tradeoffs rather than forcing specific implementation decisions on users.
 ## File Mapping Policies
+File mapping policies define how queues and their messages are mapped to the filesystem for persistence and replay purposes. 
+
 ### Two Plane Mapping
+
 ### Segmented Mapping
+
 ## Synchronization Policies
+Synchronization policies trade-off latency and cpu utilization for readers. 
+
 ### Spinning Consumer
+A spinning consumer policy means a consumer will spin on a queue set until a queue has an available message.
+
 ### Event FD Consumer
+A event fd policy means a consumer will poll an event fd until its queue set has an available message. 
+
 # Classes
 ## Registry 
 A Registry is kept in shared memory and accessible by all processes that use Angaria. The registry stores meta data about tasks, messages and fields. 
