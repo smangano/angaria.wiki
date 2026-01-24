@@ -14,8 +14,21 @@ Angaria is an inter-process messaging framework. The name is inspired by the Per
 * A _publishing queue set_ contains one or more queues that receive the same message that is written to the queue set. It is a mechanism for publishing messages to multiple listening tasks. 
 * Angaria messages are backed by a memory mapped file. All messages are persisted to this file. The file can be browsed using tools.
 * Angaria uses a _Message Registry_ to store meta data about messages. The registry is persisted to the file. The registry stores:
-  * Message types
-  * Field types
+  * Endian Indicator
+  * Create Date 
+  * Angoria Version Number
+  * User Version Number
+  * Message meta data
+    * Message Name
+    * Message Type 
+    * Message Version
+    * Num Fields Max
+    * Message Doc String
+  * Field meta data
+    * Field name
+    * Field type 
+    * Field size (or max size for var length to a max)
+    * Array indication 
   * The ordered list of field types that compose a message type
   * Message meta data associates message names, message classifications, versioning, and documentation
   * Field meta data associates type info, min and max values (optional), enumerated values (optional), regex patterns (optional) and units of measure (optional).
@@ -27,10 +40,13 @@ A Registry is kept in shared memory and accessible by all processes that use Ang
 A message contains a MessageHeader and a sequence of Fields. Messages can be serialized into a binary stream to be sent over a Queue but also can be serialized in other formats like CSV, JSON, etc. 
 ## MessageHeader 
 Every message contains a header with the following fields:
+* Sequence Number
 * MsgType
 * PayloadType - BINARY, JSON, XML, CSV, TEXT
 * Size - number of bytes in payload
 * Enqueue Task ID 
 * Dequeue Task ID
+* Enqueue Timestamp (nanosecond UTC offset from midnight of date of log creation)
+* Dequeue Timestamp (same convention as Enqueue)
 * User Flags (32 Bits)
 
