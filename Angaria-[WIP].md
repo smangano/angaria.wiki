@@ -36,18 +36,43 @@ Angaria is an inter-process messaging framework. The name is inspired by the Per
 # The Registry 
 The registry is what makes Angaria really stand out. It is a central shared repository of meta data stored in the shared memory and mapped to the start of Angaria message log files. The registry is central for tools which inspect log files as well as a point in time record of the life cycle of an Angaria application consisting of many cooperating and communicating tasks. 
 
+## Types
+* LCT
+* LCTOFF 
+* TID
+* QID
+* QSID
+* MSGTYPE 
+* FLDTYPE 24 bits effective. 32 Bits actual. 
+* VARCHAR uint16_t length + UTF8 characters 
+
 ## Global Meta Data
 1. The Angaria Version Number (major.minor.build) 
 1. The Application Version (User Defined and up to 128 bytes)
-1. The Log Create Timestamp YYYYMMDD-HHMMSS.nnnnnnnnn
+1. The Log Create Timestamp (LCT) YYYYMMDD-HHMMSS.nnnnnnnnn
 1. The user id of the log creator 
 1. The task id of the log creator 
 
 ## Task Meta Data 
+1. Task ID (uint16_t)
+1. Task Name (128 chars including null terminator)
+1. Initial Task Creation Time (LCTOFF)
+1. Last Task Creation Time - for restarts. (LCTOFF)
+1. Last Task PID (uint64_t)
+1. Number of Restarts (uint16_t)
+1. Task Description (VARCHAR)
 
 ## Queue Meta Data
+Queue ID (QID)
+Queue Name (128 chars including null terminator)
+Created By Task ID (TID)
+Owned By QSET ID (QSID)
+Create Time (LCTOFF)
+Max Messages (uint64_t) 0 if unbounded policy used
+Queue Description (VARCHAR) 
 
 ## Queue Set Meta Data
+Queue Set ID (QSID) 
 
 ## Message Meta Data
 
