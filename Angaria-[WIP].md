@@ -127,16 +127,16 @@ A event fd policy means a consumer will poll an event fd until its queue set has
 A Registry is kept in shared memory and accessible by all processes that use Angaria. The registry stores meta data about tasks, messages and fields. 
 
 ### RegistryTask
-struct RegistryTask
-{
-TID taskID ;
-char taskName[NAMELEN] ; 
-LCTOFF createTime ;
-LCTOFF  lastCreateTime ;
-PID lastPID;
-uint16_t restartCount ;
-VARCHAR doc ;
-} ;
+`struct RegistryTask`
+`{`
+`TID taskID ;`
+`char taskName[NAMELEN] ; `
+`LCTOFF createTime ;`
+`LCTOFF  lastCreateTime ;`
+`PID lastPID;`
+`uint16_t restartCount ;`
+`VARCHAR doc ;`
+`} ;`
 
 ### RegistryQueue
 struct RegistryQueue
