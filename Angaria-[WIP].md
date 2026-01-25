@@ -63,35 +63,44 @@ The registry is what makes Angaria really stand out. It is a central shared repo
 1. Task Description (VARCHAR)
 
 ## Queue Meta Data
-Queue ID (QID)
-Queue Name (128 chars including null terminator)
-Created By Task ID (TID)
-Owned By QSET ID (QSID)
-Create Time (LCTOFF)
-Max Messages (uint64_t) 0 if unbounded policy used
-Queue Description (VARCHAR) 
+1. Queue ID (QID)
+1. Queue Name (128 chars including null terminator)
+1. Created By Task ID (TID)
+1. Owned By QSET ID (QSID)
+1. Create Time (LCTOFF)
+1. Max Messages (uint64_t) 0 if unbounded policy used
+1. Queue Description (VARCHAR) 
 
 ## Queue Set Meta Data
-Queue Set ID (QSID) 
-Queue Set Name (128 chars including null terminator)
-Queue Set Type (QSET_SOURCE or QSET_PUBLISHER)
-Membership - array of QID size MAX_QUEUES_PER_SET 
-Priority - array of uint8_t size  MAX_QUEUES_PER_SET (unused by QSET_PUBLISHER)
-Create Time (LCTOFF)
-Created By Task ID (TID)
-Owned by Task ID (TID) - Allowed to read/publish 
-Queue Description (VARCHAR)
-
-
-
-Create Time (LCTOFF)
-
-
-
+1. Queue Set ID (QSID) 
+1. Queue Set Name (128 chars including null terminator)
+1. Queue Set Type (QSET_SOURCE or QSET_PUBLISHER)
+1. Membership - array of QID size MAX_QUEUES_PER_SET 
+1. Priority - array of uint8_t size  MAX_QUEUES_PER_SET (unused by QSET_PUBLISHER)
+1. Create Time (LCTOFF)
+1. Created By Task ID (TID)
+1. Owned by Task ID (TID) - Allowed to read/publish 
+1. Queue Description (VARCHAR)
 
 ## Message Meta Data
+1. Message Type
+1. Message Name 
+1. Message Version
+1. Create Time
+1. Create Task ID 
+1. Message Description (VARCHAR)
+
+## Message Composition Meta Data
+1. Message Type
+1. FieldCount
+1. FLDTYPE [] (Variable length array of FLDTYPE
+
 
 ## Field Meta Data 
+1. Field Type (FLDTYPE)
+1. Field Name 
+1. Field Size
+1. Field Description (VARCHAR)
 
 # Policies 
 Angarai uses policies to tune it's behavior to provide various tradeoffs rather than forcing specific implementation decisions on users.
