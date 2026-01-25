@@ -33,6 +33,26 @@ Angaria is an inter-process messaging framework. The name is inspired by the Per
   * Message meta data associates message names, message classifications, versioning, and documentation
   * Field meta data associates type info, min and max values (optional), enumerated values (optional), regex patterns (optional) and units of measure (optional).
  
+# The Registry 
+The registry is what makes Angaria really stand out. It is a central shared repository of meta data stored in the shared memory and mapped to the start of Angaria message log files. The registry is central for tools which inspect log files as well as a point in time record of the life cycle of an Angaria application consisting of many cooperating and communicating tasks. 
+
+## Global Meta Data
+1. The Angaria Version Number (major.minor.build) 
+1. The Application Version (User Defined and up to 128 bytes)
+1. The Log Create Timestamp YYYYMMDD-HHMMSS.nnnnnnnnn
+1. The user id of the log creator 
+1. The task id of the log creator 
+
+## Task Meta Data 
+
+## Queue Meta Data
+
+## Queue Set Meta Data
+
+## Message Meta Data
+
+## Field Meta Data 
+
 # Policies 
 Angarai uses policies to tune it's behavior to provide various tradeoffs rather than forcing specific implementation decisions on users.
 ## File Mapping Policies
