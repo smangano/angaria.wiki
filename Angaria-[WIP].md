@@ -37,13 +37,13 @@ Angaria is an inter-process messaging framework. The name is inspired by the Per
 The registry is what makes Angaria really stand out. It is a central shared repository of meta data stored in the shared memory and mapped to the start of Angaria message log files. The registry is central for tools which inspect log files as well as a point in time record of the life cycle of an Angaria application consisting of many cooperating and communicating tasks. 
 
 ## Types
-* LCT
-* LCTOFF 
-* TID
-* QID
-* QSID
-* MSGTYPE 
-* FLDTYPE 24 bits effective. 32 Bits actual. 
+* LCT - Log create time. time_t + uint64_t nanoseconds
+* LCTOFF - uint_64t nano second offset from LCT
+* TID - Task ID uint16_t 
+* QID - Queue ID uint16_t 
+* QSID - Queue Set ID uint16_t
+* MSGTYPE - user defined enumeration based on uint16_t 
+* FLDTYPE 24 bits effective. 32 Bits actual. High order byte set to a constant 0xEE 
 * VARCHAR uint16_t length + UTF8 characters 
 
 ## Global Meta Data
@@ -73,6 +73,21 @@ Queue Description (VARCHAR)
 
 ## Queue Set Meta Data
 Queue Set ID (QSID) 
+Queue Set Name (128 chars including null terminator)
+Queue Set Type (QSET_SOURCE or QSET_PUBLISHER)
+Membership - array of QID size MAX_QUEUES_PER_SET 
+Priority - array of uint8_t size  MAX_QUEUES_PER_SET (unused by QSET_PUBLISHER)
+Create Time (LCTOFF)
+Created By Task ID (TID)
+Owned by Task ID (TID) - Allowed to read/publish 
+Queue Description (VARCHAR)
+
+
+
+Create Time (LCTOFF)
+
+
+
 
 ## Message Meta Data
 
@@ -101,8 +116,34 @@ A event fd policy means a consumer will poll an event fd until its queue set has
 # Classes
 ## Registry 
 A Registry is kept in shared memory and accessible by all processes that use Angaria. The registry stores meta data about tasks, messages and fields. 
+
+### RegistryTask
+struct RegistryTask
+{
+TID taskID ;
+char taskName[NAMELEN] ; 
+LCTOFF createTime ;
+LCTOFF  lastCreateTime ;
+PID lastPID;
+uint16_t restartCount ;
+VARCHAR doc ;
+} ;
+
+### RegistryQueue
+struct RegistryQueue
+{
+QID queueID ;
+char taskName[NAMELEN] ; 
+TID createdByTask ;
+QSID ownedByQueueSet ;
+LCTOFF createTime ;
+uint64_t maxMessageSize ;
+VARCHAR doc ;
+};
+
 ## Message
 A message contains a MessageHeader and a sequence of Fields. Messages can be serialized into a binary stream to be sent over a Queue but also can be serialized in other formats like CSV, JSON, etc. 
+
 ## MessageHeader 
 Every message contains a header with the following fields:
 * Sequence Number
