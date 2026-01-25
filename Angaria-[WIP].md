@@ -39,8 +39,10 @@ Angarai uses policies to tune it's behavior to provide various tradeoffs rather 
 File mapping policies define how queues and their messages are mapped to the filesystem for persistence and replay purposes. 
 
 ### Two Plane Mapping
+A policy that uses fixed length queues as ring buffers where oldest messages are overwritten. The ring buffers (plane 1) contain message offsets to the actual data which is append only (plane 2). This policy is lock free.
 
 ### Segmented Mapping
+A policy that supports unbounded queues but requires occasional locking when allocating extra space for queues. Still one can tune allocation size to trade off reduced locks vs wasted space. 
 
 ## Synchronization Policies
 Synchronization policies trade-off latency and cpu utilization for readers. 
