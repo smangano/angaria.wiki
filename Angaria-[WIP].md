@@ -32,6 +32,9 @@ Angaria is an inter-process messaging framework. The name is inspired by the Per
   * The ordered list of field types that compose a message type
   * Message meta data associates message names, message classifications, versioning, and documentation
   * Field meta data associates type info, min and max values (optional), enumerated values (optional), regex patterns (optional) and units of measure (optional).
+  * Messages contain a header and a sequence of fields. 
+  * Angaria users can reserve a symbol table and fields can be symbol references. Symbols must be 64 chars or less. 
+  * Angaria keeps a string pool whose size is species by user. Fields can reference strings in this pool. Strings are UTF8 and arbitrary length subject to pool limits. 
  
 # The Registry 
 The registry is what makes Angaria really stand out. It is a central shared repository of meta data stored in the shared memory and mapped to the start of Angaria message log files. The registry is central for tools which inspect log files as well as a point in time record of the life cycle of an Angaria application consisting of many cooperating and communicating tasks. 
@@ -44,6 +47,12 @@ The registry is what makes Angaria really stand out. It is a central shared repo
 * QSID - Queue Set ID uint16_t
 * MSGTYPE - user defined enumeration based on uint16_t 
 * FLDTYPE 24 bits effective. 32 Bits actual. High order byte set to a constant 0xEE 
+
+* FLDBASE `enum { BASE_NONE, BASE_CHAR, BASE_BYTE, BASE_INT16, BASE_UINT16, BASE_INT32, BASE_UINT32, BASE_INT64, BASE_UINT64, 
+                 BASE_FLOAT32, BASE_FLOAT64, BASE_DATE, BASE_TIMESTAMP, 
+                 BASE_YEARS, BASE_MONTHS, BASE_DAYS, BASE_HOURS, BASE_MINS, BASE_SECS, BASE_MILLISECS, BASE_MICROSECS, BASE_NANOSECS,
+                 BASE_CHARS, BASE_BYTES, BASE_SYMBOL, BASE_STRING }`
+
 * VARCHAR uint16_t length + UTF8 characters 
 
 ## Global Meta Data
@@ -90,7 +99,7 @@ The registry is what makes Angaria really stand out. It is a central shared repo
 1. Create Task ID 
 1. Message Description (VARCHAR)
 
-## Message Composition Meta Data
+## Message Definition Meta Data
 1. Message Type
 1. FieldCount
 1. FLDTYPE [] (Variable length array of FLDTYPE
@@ -127,18 +136,20 @@ A event fd policy means a consumer will poll an event fd until its queue set has
 A Registry is kept in shared memory and accessible by all processes that use Angaria. The registry stores meta data about tasks, messages and fields. 
 
 ### RegistryTask
-`struct RegistryTask`
-`{`
-`TID taskID ;`
-`char taskName[NAMELEN] ; `
-`LCTOFF createTime ;`
-`LCTOFF  lastCreateTime ;`
-`PID lastPID;`
-`uint16_t restartCount ;`
-`VARCHAR doc ;`
-`} ;`
-
+```
+struct RegistryTask
+{
+TID taskID ;
+char taskName[NAMELEN] ; 
+LCTOFF createTime ;
+LCTOFF  lastCreateTime ;
+PID lastPID;
+uint16_t restartCount ;
+VARCHAR doc ;
+} ;
+```
 ### RegistryQueue
+```
 struct RegistryQueue
 {
 QID queueID ;
@@ -149,6 +160,46 @@ LCTOFF createTime ;
 uint64_t maxMessageSize ;
 VARCHAR doc ;
 };
+```
+### RegistryQueueSet
+```
+struct RegistryQueueSet
+{
+QSID queueSetID ;
+char queueSetName[NAMELEN] ;
+QSET_TYPE queueSetType;
+QID membership[MAX_QUEUES_PER_SET];
+uint8_t priority[MAX_QUEUES_PER_SET] ;
+LCTOFF createTime;
+TID createdByTask;
+TID ownedByTask; 
+VARCHAR doc;
+};
+```
+
+### RegistryMessage
+```
+struct RegistryMessage
+{
+MSGTYPE msgType ;
+char msgName[NAMELEN] ;
+LCTOFF createTime ;
+uint32_t msgVersion; 
+TID createTaskID; 
+VARCHAR doc ;
+} ;
+```
+
+### RegistryMessageDef
+```
+struct RegistryMessageDef
+{
+MSGTYPE msgType ;
+uint16_t fieldCount ;
+FLDTYPE filelds[]
+}
+```
+
 
 ## Message
 A message contains a MessageHeader and a sequence of Fields. Messages can be serialized into a binary stream to be sent over a Queue but also can be serialized in other formats like CSV, JSON, etc. 
