@@ -200,6 +200,48 @@ FLDTYPE filelds[]
 }
 ```
 
+### RegistryField
+```
+struct RegistryField
+{
+FLDTYPE flytype ;
+char fieldName [NAMELEN]
+size_t fldSize ;
+FLDBASE fldBaseType ;
+VARCHAR doc ;
+};
+```
+
+### Registry
+
+```
+class Registry
+{
+
+
+private:
+mutex _lock ;
+uint16_t majorVer ;
+uint16_t minorVer ;
+uint32_t buildNum ;
+char appVersion[128] ;
+Timestamp createTimestamp ;
+char userID[128] ;
+TID createTask ;
+//Note: do not take this literally. The actual data structures are specified in registry.h 
+flatmap<TID, RegistryTask::Ptr> tasks ;
+flatmap<TASKNAME, TID> taskIndex ;
+flatmap<QID, RegistryQueue::Ptr> queues ;
+flatmap<QNAME, QID> queueIndex ;
+flatmap<QSID, RegistryQueueSet::Ptr> queueSets ;
+flatmap<QSNAME, QSID> queueSetIndex ;
+flatmap<MSGTYPE, RegistryMessage::Ptr> messages ;
+flatmap<MSGNAME, MSGTYPE> messageIndex ;
+flatmap<MSGTYPE, RegistryMessageDef::Ptr> messageDefs ;
+unordered_map<FLDTYPE, RegistryField::Ptr> fields ;
+unordered_map<FLDNAME, FLDTYPE> fieldIndex ;
+} ;
+```
 
 ## Message
 A message contains a MessageHeader and a sequence of Fields. Messages can be serialized into a binary stream to be sent over a Queue but also can be serialized in other formats like CSV, JSON, etc. 
