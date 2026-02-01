@@ -258,3 +258,22 @@ Every message contains a header with the following fields:
 * Dequeue Timestamp (same convention as Enqueue)
 * User Flags (32 Bits)
 
+## Fields
+A field is a unit of data used by messages. 
+### Boolean Fields
+### Integer Fields
+### Floating Point Fields
+### Character String Fields
+### Enumerator Fields
+### Date Fields
+### Time Fields
+### DateTime Fields
+### Timestamp Fields
+### Duration Fields
+### Sequence Number Fields
+### GUID Fields
+### Array Fields
+### Tuple Fields
+### Repeating Groups 
+
+
