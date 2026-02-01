@@ -2,9 +2,9 @@ Welcome to the angaria wiki!
 
 [Design](https://github.com/smangano/angaria/wiki/Angaria)
 
-[Programmers Manual]()
+[Programmers Manual](https://github.com/smangano/angaria/wiki/Programmers-Manual)
 
-[Operations Manual]()
+[Operations Manual](https://github.com/smangano/angaria/wiki/Operators-Manual)
 
 [Best Practices](https://github.com/smangano/angaria/wiki/Angaria-Best-Practices)
 
