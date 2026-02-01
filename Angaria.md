@@ -261,19 +261,58 @@ Every message contains a header with the following fields:
 ## Fields
 A field is a unit of data used by messages. 
 ### Boolean Fields
+False (0) and True (1) values. 
+
+### Bit Fields
+8, 16, 32, 64, 128 and 256 bits values.
+
 ### Integer Fields
+Signed: 8, 16, 32, 64 bit values.
+Unsigned: 8, 16, 32, 64 bit values.
+Common C integer math operations including shift.
+
 ### Floating Point Fields
+Single and Double precision floating point.
+Common C floating point math operations.
+
 ### Character String Fields
+Fixed length ASCII character sequences
+
 ### Enumerator Fields
+Fields based on user defined enums
+
 ### Date Fields
+YYYYMMDD, YYYYMM, YYYY, MMDD 
+
 ### Time Fields
+12hr HH:MM::SS AM/PM TZ
+24hr HH:MM:SS TZ
+24HR HH:MM:SS UTC 
+
 ### DateTime Fields
+YYYYMMDD HH:MM:SS TZ
+YYYYMMDD HH:MM:SS UTC
+
 ### Timestamp Fields
+YYYYMMDD HH:MM:SS.nnnnnnnnn TZ
+YYYYMMDD HH:MM:SS.nnnnnnnnn UTC
+
 ### Duration Fields
+nanosecs, microseconds, milliseconds, seconds, minutes, hours
+
 ### Sequence Number Fields
+Deterministic counter
+
 ### GUID Fields
+Globally Unique ID
+
 ### Array Fields
+Fixed size arrays of  homogeneous field
+
 ### Tuple Fields
+Fixed sized sequence of heterogeneous fields
+
 ### Repeating Groups 
+Variable sized array of structures (named sequences of fields) 
 
 
