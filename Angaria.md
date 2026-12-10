@@ -1,3 +1,5 @@
+> **Historical design notes.** This page preserves the original design discussion. For current APIs, formats, and delivery policies, see [Architecture in Angaria 1.0.0](https://github.com/smangano/angaria/wiki/Architecture) and the [release API reference](https://github.com/smangano/angaria/blob/v1.0.0/docs/api.md).
+
 # Overview
 Angaria is an inter-process messaging framework. The name is inspired by the Persian imperial courier system (Achaemenid Empire) famous for reliability. 
 * _Tasks_ (either processes or threads) communicate by sending and receiving messages. Every Task has a unique _Task ID_ (TID).
